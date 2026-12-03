@@ -1,76 +1,27 @@
-# React + TypeScript + Vite
+# EventPlanner — Каталог подій та керування заходами
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Підсумковий SPA-проєкт (Лабораторна робота №12, Варіант №16 / Тема №6 — **Event Planner**).
 
-Currently, two official plugins are available:
+## Посилання
+- **GitHub Repository:** https://github.com/rotaralex/event-planner
+- **Live Demo (Deployed):** https://event-planner-rotaralex.vercel.app *(оновіть посилання після деплою на Vercel)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Технологічний стек
+- **React 19** + **TypeScript** + **Vite**
+- **React Router** (Declarative routing, route params `/events/:eventId`, query params `?q=&category=&sort=&page=`, lazy routes)
+- **TanStack Query** (кешування, пагінація, dependent queries для організатора, optimistic updates для мутацій)
+- **Zustand** + `persist` middleware (збереження обраного, власних подій, реєстрацій та теми у `localStorage`)
+- **React Hook Form** + **Zod** (валідація форм створення/редагування подій та реєстрації квитків)
 
-## React Compiler
+## Архітектура та розподіл стану
+- **Feature-First структура:** код організовано за бізнес-функціональністю (`src/features/events/`), спільні модулі винесено в `src/shared/` та `src/app/`.
+- **Repository Pattern:** `eventRepository.ts` ізолює UI від контрактів REST API (DummyJSON `/posts` та `/users`) і виконує мапінг DTO у доменні моделі `EventItem` та `Organizer`.
+- **Server State vs Client/UI State:** серверні дані подій та організаторів керуються через **TanStack Query**; локальні стани користувача (обрані події, створені власноруч заходи, квитки, світла/темна тема) зберігаються в **Zustand** з персистентністю.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-"# event-planner" 
+## Інструкція запуску
+```bash
+git clone [https://github.com/rotaralex/event-planner.git](https://github.com/rotaralex/event-planner.git)
+cd event-planner
+cp .env.example .env
+npm install
+npm run dev
